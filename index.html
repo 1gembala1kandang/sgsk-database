@@ -1,1 +1,764 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satu Gembala Satu Kandang — Portal Iman Katolik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              400: '#E5C158',
+              500: '#D4AF37',
+              600: '#B59224',
+            },
+            royal: {
+              900: '#0B1120',
+              800: '#131C31',
+              700: '#1E293B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0B1120; color: #F1F5F9; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass { background: rgba(19, 28, 49, 0.72); backdrop-filter: blur(14px); border: 1px solid rgba(212, 175, 55, 0.2); }
+    .glass-light { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .fade-in { animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse-mercy { animation: pulseGold 2s infinite; }
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); }
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0B1120; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold-500 selection:text-royal-900">
 
+  <!-- TOP BAR: REAL-TIME CLOCK & DOA KERAHIMAN ILAHI -->
+  <div class="bg-gradient-to-r from-royal-900 via-royal-800 to-royal-900 border-b border-gold-500/20 text-xs py-2 px-4 sticky top-0 z-50 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-slate-300">
+        <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-400"></i>
+        <span id="realtime-clock" class="font-medium tracking-wide">Memuat waktu...</span>
+      </div>
+      <div id="mercy-banner" class="flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400">
+        <i data-lucide="flame" class="w-3.5 h-3.5 text-gold-400"></i>
+        <span id="mercy-countdown" class="font-semibold">Jam Kerahiman Ilahi (15:00): Menghitung...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <header class="glass sticky top-[37px] z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#beranda" onclick="navigate('beranda')" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-royal-900 font-serif font-bold text-xl shadow-lg group-hover:scale-105 transition">
+          ✝
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-base md:text-lg text-white tracking-wider leading-tight">SATU GEMBALA</h1>
+          <p class="text-[11px] text-gold-400 tracking-widest uppercase">Satu Kandang • Katolik</p>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden xl:flex items-center gap-1 text-sm font-medium">
+        <button onclick="navigate('beranda')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="beranda">Beranda</button>
+        <button onclick="navigate('artikel')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="artikel">Artikel</button>
+        <button onclick="navigate('kitab-suci')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="kitab-suci">Kitab Suci</button>
+        <button onclick="navigate('renungan')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="renungan">Renungan</button>
+        <button onclick="navigate('katekismus')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="katekismus">Katekismus</button>
+        <button onclick="navigate('rosario')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="rosario">Doa Rosario</button>
+        <button onclick="navigate('liturgi')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="liturgi">Kalender Liturgi</button>
+        <button onclick="navigate('diagnosa')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="diagnosa">Diagnosa Bidat</button>
+        <button onclick="navigate('dokumen')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="dokumen">Dokumen Gereja</button>
+        <button onclick="navigate('video')" class="nav-btn px-3 py-2 rounded-lg hover:bg-white/5 text-slate-200 transition" data-page="video">Video</button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg glass-light text-gold-400">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden xl:hidden px-4 pb-4 pt-2 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-2 text-sm">
+      <button onclick="navigate('beranda')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Beranda</button>
+      <button onclick="navigate('artikel')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Artikel</button>
+      <button onclick="navigate('kitab-suci')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Kitab Suci</button>
+      <button onclick="navigate('renungan')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Renungan</button>
+      <button onclick="navigate('katekismus')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Katekismus</button>
+      <button onclick="navigate('rosario')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Doa Rosario</button>
+      <button onclick="navigate('liturgi')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Kalender Liturgi</button>
+      <button onclick="navigate('diagnosa')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Diagnosa Bidat & Sedevacantisme</button>
+      <button onclick="navigate('dokumen')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Dokumen Gereja</button>
+      <button onclick="navigate('video')" class="text-left px-3 py-2 rounded-lg hover:bg-white/10">Kumpulan Video</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main id="app-content" class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+    <!-- Konten dirender dinamis oleh JavaScript -->
+  </main>
+
+  <!-- MODAL DOA KERAHIMAN ILAHI (Muncul otomatis pukul 15:00 atau saat diklik) -->
+  <div id="mercy-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass max-w-lg w-full rounded-2xl p-6 border border-gold-500/40 shadow-2xl fade-in">
+      <div class="flex justify-between items-center mb-4">
+        <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase tracking-wider">Pukul 15.00 • Jam Kerahiman</span>
+        <button onclick="closeMercyModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <h3 class="font-serif text-2xl font-bold text-white mb-3">Doa Jam Kerahiman Ilahi</h3>
+      <p class="text-slate-300 text-sm leading-relaxed italic mb-4">
+        "Ya Yesus, Engkau telah wafat, namun sumber kehidupan telah memancar bagi jiwa-jiwa dan terbukalah lautan kerahiman bagi segenap dunia. O Sumber Kehidupan, Kerahiman Ilahi yang tak terselami, naungilah segenap dunia dan curahkanlah diri-Mu pada kami."
+      </p>
+      <p class="text-gold-400 font-semibold text-sm mb-6">
+        "Darah dan Air, yang telah memancar dari Hati Yesus sebagai sumber kerahiman bagi kami, Engkaulah Andalanku!" (3x)
+      </p>
+      <button onclick="closeMercyModal()" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-900 font-bold transition">Amin • Tutup</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-royal-900/90 mt-16 py-8 px-4 text-center text-slate-400 text-sm">
+    <p class="font-serif text-gold-400 text-base mb-1">Ut Omnes Unum Sint — Supaya Mereka Semua Menjadi Satu (Yoh 17:21)</p>
+    <p>© 2026 Satu Gembala Satu Kandang • Ditenagai Google Sheets, Apps Script, GitHub & Cloudflare</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. REAL-TIME CLOCK & JAM KERAHIMAN ILAHI
+    // ==========================================
+    let mercyAlertShownToday = false;
+
+    function updateClocks() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      document.getElementById('realtime-clock').textContent = now.toLocaleDateString('id-ID', options);
+
+      // Target Pukul 15:00:00 waktu lokal pengguna
+      const mercyStart = new Date(now);
+      mercyStart.setHours(15, 0, 0, 0);
+      const mercyEnd = new Date(now);
+      mercyEnd.setHours(16, 0, 0, 0);
+
+      const banner = document.getElementById('mercy-banner');
+      const countdownEl = document.getElementById('mercy-countdown');
+
+      if (now >= mercyStart && now < mercyEnd) {
+        banner.classList.add('pulse-mercy', 'bg-gold-500/25');
+        countdownEl.innerHTML = `<button onclick="openMercyModal()" class="underline">SEKARANG JAM KERAHIMAN ILAHI (15:00) — Klik untuk Berdoa</button>`;
+        if (!mercyAlertShownToday && now.getMinutes() === 0 && now.getSeconds() < 5) {
+          openMercyModal();
+          mercyAlertShownToday = true;
+        }
+      } else {
+        banner.classList.remove('pulse-mercy', 'bg-gold-500/25');
+        let target = mercyStart;
+        if (now >= mercyEnd) {
+          target.setDate(target.getDate() + 1);
+        }
+        const diff = target - now;
+        const hrs = Math.floor(diff / (1000 * 60 * 60));
+        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const secs = Math.floor((diff % (1000 * 60)) / 1000);
+        countdownEl.innerHTML = `<span onclick="openMercyModal()" class="cursor-pointer hover:underline">Doa Kerahiman Ilahi (15:00): -${String(hrs).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}</span>`;
+      }
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    function openMercyModal() { document.getElementById('mercy-modal').classList.remove('hidden'); }
+    function closeMercyModal() { document.getElementById('mercy-modal').classList.add('hidden'); }
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    // ==========================================
+    // 2. DATA KITAB SUCI KATOLIK (73 KITAB + SAMPLE AYAT)
+    // ==========================================
+    const BIBLE_BOOKS = {
+      PL: [
+        { name: "Kejadian", abbr: "kej", chapters: 50 }, { name: "Keluaran", abbr: "kel", chapters: 40 },
+        { name: "Imamat", abbr: "ima", chapters: 27 }, { name: "Bilangan", abbr: "bil", chapters: 36 },
+        { name: "Ulangan", abbr: "ula", chapters: 34 }, { name: "Yosua", abbr: "yos", chapters: 24 },
+        { name: "Hakim-hakim", abbr: "hak", chapters: 21 }, { name: "Rut", abbr: "rut", chapters: 4 },
+        { name: "1 Samuel", abbr: "1sam", chapters: 31 }, { name: "2 Samuel", abbr: "2sam", chapters: 24 },
+        { name: "1 Raja-raja", abbr: "1raj", chapters: 22 }, { name: "2 Raja-raja", abbr: "2raj", chapters: 25 },
+        { name: "1 Tawarikh", abbr: "1taw", chapters: 29 }, { name: "2 Tawarikh", abbr: "2taw", chapters: 36 },
+        { name: "Ezra", abbr: "ezr", chapters: 10 }, { name: "Nehemia", abbr: "neh", chapters: 13 },
+        { name: "Tobit", abbr: "tob", chapters: 14 }, { name: "Yudit", abbr: "yud", chapters: 16 },
+        { name: "Ester", abbr: "est", chapters: 10 }, { name: "1 Makabe", abbr: "1mak", chapters: 16 },
+        { name: "2 Makabe", abbr: "2mak", chapters: 15 }, { name: "Ayub", abbr: "ayb", chapters: 42 },
+        { name: "Mazmur", abbr: "mzm", chapters: 150 }, { name: "Amsal", abbr: "ams", chapters: 31 },
+        { name: "Pengkhotbah", abbr: "pkh", chapters: 12 }, { name: "Kidung Agung", abbr: "kid", chapters: 8 },
+        { name: "Kebijaksanaan Salomo", abbr: "keb", chapters: 19 }, { name: "Sirakh", abbr: "sir", chapters: 51 },
+        { name: "Yesaya", abbr: "yes", chapters: 66 }, { name: "Yeremia", abbr: "yer", chapters: 52 },
+        { name: "Ratapan", abbr: "rat", chapters: 5 }, { name: "Barukh", abbr: "bar", chapters: 6 },
+        { name: "Yehezkiel", abbr: "yeh", chapters: 48 }, { name: "Daniel", abbr: "dan", chapters: 14 },
+        { name: "Hosea", abbr: "hos", chapters: 14 }, { name: "Yoel", abbr: "yoe", chapters: 3 },
+        { name: "Amos", abbr: "amo", chapters: 9 }, { name: "Obaja", abbr: "oba", chapters: 1 },
+        { name: "Yunus", abbr: "yun", chapters: 4 }, { name: "Mikha", abbr: "mik", chapters: 7 },
+        { name: "Nahum", abbr: "nah", chapters: 3 }, { name: "Habakuk", abbr: "hab", chapters: 3 },
+        { name: "Zefanya", abbr: "zef", chapters: 3 }, { name: "Hagai", abbr: "hag", chapters: 2 },
+        { name: "Zakharia", abbr: "zak", chapters: 14 }, { name: "Maleakhi", abbr: "mal", chapters: 4 }
+      ],
+      PB: [
+        { name: "Matius", abbr: "mat", chapters: 28 }, { name: "Markus", abbr: "mrk", chapters: 16 },
+        { name: "Lukas", abbr: "luk", chapters: 24 }, { name: "Yohanes", abbr: "yoh", chapters: 21 },
+        { name: "Kisah Para Rasul", abbr: "kis", chapters: 28 }, { name: "Roma", abbr: "rom", chapters: 16 },
+        { name: "1 Korintus", abbr: "1kor", chapters: 16 }, { name: "2 Korintus", abbr: "2kor", chapters: 13 },
+        { name: "Galatia", abbr: "gal", chapters: 6 }, { name: "Efesus", abbr: "efe", chapters: 6 },
+        { name: "Filipi", abbr: "flp", chapters: 4 }, { name: "Kolose", abbr: "kol", chapters: 4 },
+        { name: "1 Tesalonika", abbr: "1tes", chapters: 5 }, { name: "2 Tesalonika", abbr: "2tes", chapters: 3 },
+        { name: "1 Timotius", abbr: "1tim", chapters: 6 }, { name: "2 Timotius", abbr: "2tim", chapters: 4 },
+        { name: "Titus", abbr: "tit", chapters: 3 }, { name: "Filemon", abbr: "flm", chapters: 1 },
+        { name: "Ibrani", abbr: "ibr", chapters: 13 }, { name: "Yakobus", abbr: "yak", chapters: 5 },
+        { name: "1 Petrus", abbr: "1pet", chapters: 5 }, { name: "2 Petrus", abbr: "2pet", chapters: 3 },
+        { name: "1 Yohanes", abbr: "1yoh", chapters: 5 }, { name: "2 Yohanes", abbr: "2yoh", chapters: 1 },
+        { name: "3 Yohanes", abbr: "3yoh", chapters: 1 }, { name: "Yudas", abbr: "yud", chapters: 1 },
+        { name: "Wahyu", abbr: "why", chapters: 22 }
+      ]
+    };
+
+    // Contoh data ayat (Anda dapat mengunggah file JSON lengkap Alkitab ke folder /data/alkitab/ di GitHub)
+    const SAMPLE_VERSES = {
+      "Yohanes-10": [
+        "Aku berkata kepadamu: Sesungguhnya siapa yang masuk ke dalam kandang domba dengan tidak melalui pintu, tetapi dengan memanjat tembok, ia adalah seorang pencuri dan seorang perampok;",
+        "tetapi siapa yang masuk melalui pintu, ia adalah gembala domba.",
+        "Untuk dia penjaga membuka pintu dan domba-domba mendengarkan suaranya dan ia memanggil domba-dombanya masing-masing menurut namanya dan menuntunnya ke luar.",
+        "Ada lagi pada-Ku domba-domba lain, yang bukan dari kandang ini; domba-domba itu harus Kutuntun juga dan mereka akan mendengarkan suara-Ku dan mereka akan menjadi satu kawanan dengan satu gembala."
+      ],
+      "Matius-16": [
+        "Maka jawab Simon Petrus: 'Engkau adalah Mesias, Anak Allah yang hidup!'",
+        "Kata Yesus kepadanya: 'Berbahagialah engkau Simon bin Yunus sebab bukan manusia yang menyatakan itu kepadamu, melainkan Bapa-Ku yang di sorga.'",
+        "Dan Akupun berkata kepadamu: Engkau adalah Petrus dan di atas batu karang ini Aku akan mendirikan jemaat-Ku dan alam maut tidak akan menguasainya."
+      ]
+    };
+
+    let bibleState = { testament: 'PB', book: 'Yohanes', chapter: 10, verse: null, fontSize: 17, drawerOpen: true };
+
+    // ==========================================
+    // 3. DATA FALLBACK (Jika file JSON GitHub belum terisi)
+    // ==========================================
+    async function fetchSheetData(fileName, fallbackData) {
+      try {
+        const res = await fetch(`./data/${fileName}.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Not found');
+        const json = await res.json();
+        return json.length > 0 ? json : fallbackData;
+      } catch (e) {
+        return fallbackData;
+      }
+    }
+
+    // ==========================================
+    // 4. ROUTER & RENDER HALAMAN
+    // ==========================================
+    function navigate(page) {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.page === page) {
+          btn.classList.add('bg-gold-500/20', 'text-gold-400', 'font-semibold');
+        } else {
+          btn.classList.remove('bg-gold-500/20', 'text-gold-400', 'font-semibold');
+        }
+      });
+
+      const container = document.getElementById('app-content');
+      container.innerHTML = `<div class="text-center py-20 text-gold-400 animate-pulse">Memuat konten...</div>`;
+
+      switch (page) {
+        case 'beranda': renderBeranda(container); break;
+        case 'artikel': renderArtikel(container); break;
+        case 'kitab-suci': renderKitabSuci(container); break;
+        case 'renungan': renderRenungan(container); break;
+        case 'katekismus': renderKatekismus(container); break;
+        case 'rosario': renderRosario(container); break;
+        case 'liturgi': renderLiturgi(container); break;
+        case 'diagnosa': renderDiagnosa(container); break;
+        case 'dokumen': renderDokumen(container); break;
+        case 'video': renderVideo(container); break;
+      }
+      lucide.createIcons();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- HALAMAN 1: BERANDA ---
+    function renderBeranda(el) {
+      el.innerHTML = `
+        <div class="fade-in space-y-12">
+          <section class="glass rounded-3xl p-8 md:p-14 relative overflow-hidden border border-gold-500/30">
+            <div class="absolute -right-20 -top-20 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl"></div>
+            <div class="max-w-3xl relative z-10">
+              <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold tracking-widest uppercase mb-4">
+                Yohanes 10:16 • Apologetika & Spiritualitas Katolik
+              </span>
+              <h2 class="font-serif text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
+                Satu Gembala, <span class="text-gold-400">Satu Kandang</span> dalam Kebenaran Iman
+              </h2>
+              <p class="text-slate-300 text-base md:text-lg leading-relaxed mb-8">
+                Pusat pembelajaran Kitab Suci Deuterokanonika, Katekismus Gereja Katolik, Dokumen Magisterium, Kalender Liturgi harian, serta panduan apologetika untuk menjaga kemurnian iman Apostolik.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <button onclick="navigate('kitab-suci')" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-900 font-bold flex items-center gap-2 transition shadow-lg">
+                  <i data-lucide="book-open" class="w-5 h-5"></i> Baca Kitab Suci
+                </button>
+                <button onclick="navigate('diagnosa')" class="px-6 py-3 rounded-xl glass-light hover:bg-white/10 text-white font-semibold flex items-center gap-2 transition">
+                  <i data-lucide="shield-check" class="w-5 h-5 text-gold-400"></i> Uji Pemahaman Iman
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div onclick="navigate('renungan')" class="glass p-6 rounded-2xl hover:border-gold-500/50 transition cursor-pointer group">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="sun" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-2">Renungan Harian</h3>
+              <p class="text-slate-400 text-sm">Merenungkan Sabda Tuhan setiap hari sesuai penanggalan liturgi Gereja Katolik.</p>
+            </div>
+            <div onclick="navigate('rosario')" class="glass p-6 rounded-2xl hover:border-gold-500/50 transition cursor-pointer group">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-2">Doa Rosario Interaktif</h3>
+              <p class="text-slate-400 text-sm">Panduan peristiwa Gembira, Sedih, Mulia, dan Terang lengkap dengan penghitung butir doa.</p>
+            </div>
+            <div onclick="navigate('video')" class="glass p-6 rounded-2xl hover:border-gold-500/50 transition cursor-pointer group">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 text-gold-400 flex items-center justify-center mb-4 group-hover:scale-110 transition">
+                <i data-lucide="play-circle" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-white mb-2">Kumpulan Video Katekese</h3>
+              <p class="text-slate-400 text-sm">Simak pengajaran iman, homili, dan apologetika yang dikurasi langsung dari YouTube.</p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 2: KITAB SUCI (DESAIN MODERN BERBEDA: STEPPER PILL & COLLAPSIBLE DRAWER) ---
+    function renderKitabSuci(el) {
+      const books = BIBLE_BOOKS[bibleState.testament];
+      const currentBookObj = [...BIBLE_BOOKS.PL, ...BIBLE_BOOKS.PB].find(b => b.name === bibleState.book) || BIBLE_BOOKS.PB[3];
+      const key = `${currentBookObj.name}-${bibleState.chapter}`;
+      const verses = SAMPLE_VERSES[key] || [
+        `Teks lengkap untuk ${currentBookObj.name} Bab ${bibleState.chapter} siap dimuat dari file JSON /data/alkitab/${currentBookObj.abbr}_${bibleState.chapter}.json di repository GitHub Anda.`,
+        `Gunakan bilah navigasi di atas untuk berpindah Perjanjian, Kitab, Bab, dan lompat langsung ke nomor Ayat tertentu dengan cepat.`
+      ];
+
+      el.innerHTML = `
+        <div class="fade-in max-w-5xl mx-auto space-y-6">
+          <!-- Header & Pencarian Cepat -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-serif text-3xl font-bold text-white">Kitab Suci Katolik</h2>
+              <p class="text-slate-400 text-sm">73 Kitab Kanonik — Lengkap dengan Deuterokanonika</p>
+            </div>
+            <div class="flex gap-2">
+              <input id="quick-verse-input" type="text" placeholder="Lompat cepat (cth: Yoh 10:16, Mat 16)"
+                class="px-4 py-2.5 rounded-xl bg-royal-800 border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500 w-64" />
+              <button onclick="quickJumpBible()" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-900 font-bold text-sm transition">
+                Buka
+              </button>
+            </div>
+          </div>
+
+          <!-- Navigasi Stepper Pill Modern (Tidak Bertumpuk Ke Bawah) -->
+          <div class="glass rounded-2xl p-4 border border-gold-500/30">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setTestament('PL')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${bibleState.testament === 'PL' ? 'bg-gold-500 text-royal-900' : 'bg-white/5 text-slate-300'}">
+                  Perjanjian Lama (46)
+                </button>
+                <button onclick="setTestament('PB')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition ${bibleState.testament === 'PB' ? 'bg-gold-500 text-royal-900' : 'bg-white/5 text-slate-300'}">
+                  Perjanjian Baru (27)
+                </button>
+                <span class="text-slate-500">›</span>
+                <span class="px-3 py-1.5 rounded-lg bg-royal-900 border border-gold-500/40 text-gold-400 text-xs font-bold">
+                  ${currentBookObj.name} • Bab ${bibleState.chapter}
+                </span>
+              </div>
+
+              <button onclick="toggleBibleDrawer()" class="text-xs text-gold-400 hover:underline flex items-center gap-1 font-semibold">
+                <i data-lucide="${bibleState.drawerOpen ? 'chevron-up' : 'sliders-horizontal'}" class="w-4 h-4"></i>
+                ${bibleState.drawerOpen ? 'Sembunyikan Daftar Kitab & Bab' : 'Pilih Kitab / Bab Lain'}
+              </button>
+            </div>
+
+            <!-- Collapsible Selector Grid -->
+            <div id="bible-selector-drawer" class="${bibleState.drawerOpen ? 'mt-4 pt-4 border-t border-white/10 space-y-4' : 'hidden'}">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 font-semibold">1. Pilih Kitab (${bibleState.testament === 'PL' ? 'Perjanjian Lama' : 'Perjanjian Baru'})</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-1.5 max-h-44 overflow-y-auto pr-1">
+                  ${books.map(b => `
+                    <button onclick="selectBook('${b.name}')" class="px-2.5 py-1.5 rounded-lg text-xs text-left truncate transition ${b.name === currentBookObj.name ? 'bg-gold-500 text-royal-900 font-bold' : 'bg-white/5 hover:bg-white/10 text-slate-300'}">
+                      ${b.name}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 font-semibold">2. Pilih Bab (1 - ${currentBookObj.chapters})</p>
+                  <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+                    ${Array.from({length: currentBookObj.chapters}, (_, i) => i + 1).map(ch => `
+                      <button onclick="selectChapter(${ch})" class="w-9 h-8 rounded-lg text-xs font-semibold transition ${ch === bibleState.chapter ? 'bg-gold-500 text-royal-900 font-bold' : 'bg-white/5 hover:bg-white/10 text-slate-300'}">
+                        ${ch}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-slate-400 mb-2 font-semibold">3. Lompat ke Ayat</p>
+                  <div class="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+                    ${verses.map((_, idx) => `
+                      <button onclick="scrollToVerse(${idx + 1})" class="w-9 h-8 rounded-lg text-xs font-semibold transition ${bibleState.verse === idx + 1 ? 'bg-gold-500 text-royal-900 font-bold' : 'bg-white/5 hover:bg-white/10 text-slate-300'}">
+                        ${idx + 1}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Area Baca Kitab Suci -->
+          <div class="glass rounded-3xl p-6 md:p-10 border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-white/10">
+              <div>
+                <h3 class="font-serif text-2xl md:text-3xl font-bold text-gold-400">${currentBookObj.name} ${bibleState.chapter}</h3>
+                <p class="text-xs text-slate-400 mt-1">${currentBookObj.chapters} Bab • ${verses.length} Ayat ditampilkan</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="readAloudBible()" class="px-3.5 py-2 rounded-xl glass-light hover:bg-white/10 text-xs font-semibold flex items-center gap-1.5 text-gold-400">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i> Bacakan
+                </button>
+                <button onclick="changeBibleFont(-2)" class="px-2.5 py-2 rounded-xl glass-light text-xs font-bold">A-</button>
+                <button onclick="changeBibleFont(2)" class="px-2.5 py-2 rounded-xl glass-light text-xs font-bold">A+</button>
+                <button onclick="prevChapter()" class="p-2 rounded-xl glass-light hover:bg-white/10"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+                <button onclick="nextChapter(${currentBookObj.chapters})" class="p-2 rounded-xl glass-light hover:bg-white/10"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <div id="bible-verses-list" class="space-y-4 leading-relaxed text-slate-200" style="font-size: ${bibleState.fontSize}px">
+              ${verses.map((text, i) => `
+                <div id="verse-${i+1}" onclick="copyVerse('${currentBookObj.name} ${bibleState.chapter}:${i+1}', '${text.replace(/'/g, "\\'")}')"
+                  class="p-3 rounded-xl transition cursor-pointer hover:bg-white/5 ${bibleState.verse === i+1 ? 'bg-gold-500/15 border-l-4 border-gold-500' : ''}">
+                  <sup class="text-gold-400 font-bold mr-2">${i + 1}</sup>${text}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setTestament(t) { bibleState.testament = t; bibleState.book = BIBLE_BOOKS[t][0].name; bibleState.chapter = 1; bibleState.drawerOpen = true; navigate('kitab-suci'); }
+    function selectBook(name) { bibleState.book = name; bibleState.chapter = 1; bibleState.verse = null; navigate('kitab-suci'); }
+    function selectChapter(ch) { bibleState.chapter = ch; bibleState.verse = null; bibleState.drawerOpen = false; navigate('kitab-suci'); }
+    function toggleBibleDrawer() { bibleState.drawerOpen = !bibleState.drawerOpen; navigate('kitab-suci'); }
+    function changeBibleFont(delta) { bibleState.fontSize = Math.min(26, Math.max(14, bibleState.fontSize + delta)); navigate('kitab-suci'); }
+    function prevChapter() { if (bibleState.chapter > 1) selectChapter(bibleState.chapter - 1); }
+    function nextChapter(max) { if (bibleState.chapter < max) selectChapter(bibleState.chapter + 1); }
+    function scrollToVerse(v) {
+      bibleState.verse = v;
+      navigate('kitab-suci');
+      setTimeout(() => { document.getElementById(`verse-${v}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+    }
+    function quickJumpBible() {
+      const val = document.getElementById('quick-verse-input').value.trim().toLowerCase();
+      const match = val.match(/^([1-3]?\s*[a-z]+)\s+(\d+)(?::(\d+))?/);
+      if (!match) return alert('Format contoh: Yoh 10:16 atau Mat 16');
+      const abbr = match[1].replace(/\s+/g, '');
+      const ch = parseInt(match[2]);
+      const vs = match[3] ? parseInt(match[3]) : null;
+      for (const t of ['PL', 'PB']) {
+        const found = BIBLE_BOOKS[t].find(b => b.abbr.startsWith(abbr) || b.name.toLowerCase().startsWith(abbr));
+        if (found) {
+          bibleState.testament = t;
+          bibleState.book = found.name;
+          bibleState.chapter = Math.min(ch, found.chapters);
+          bibleState.verse = vs;
+          bibleState.drawerOpen = false;
+          navigate('kitab-suci');
+          return;
+        }
+      }
+      alert('Kitab tidak ditemukan.');
+    }
+    function readAloudBible() {
+      window.speechSynthesis.cancel();
+      const text = document.getElementById('bible-verses-list').innerText;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'id-ID';
+      window.speechSynthesis.speak(utter);
+    }
+    function copyVerse(ref, text) {
+      navigator.clipboard.writeText(`"${text}" (${ref})`);
+      alert(`Ayat disalin: ${ref}`);
+    }
+
+    // --- HALAMAN 3: ARTIKEL (Dari Google Sheets) ---
+    async function renderArtikel(el) {
+      const data = await fetchSheetData('artikel', [
+        { Tanggal: '2026-12-01', Kategori: 'Apologetika', Judul: 'Mengapa Gereja Katolik Memiliki 73 Kitab?', Penulis: 'Tim Katekese', Ringkasan: 'Penjelasan historis mengenai Septuaginta dan Konsili Trente dalam mempertahankan kitab-kitab Deuterokanonika.' },
+        { Tanggal: '2026-11-28', Kategori: 'Eklesiologi', Judul: 'Suksesi Apostolik dari Santo Petrus Hingga Paus Saat Ini', Penulis: 'Tim Katekese', Ringkasan: 'Menelusuri mata rantai tak terputus kepemimpinan Gereja yang didirikan Kristus di atas batu karang.' }
+      ]);
+      el.innerHTML = `
+        <div class="fade-in space-y-6">
+          <h2 class="font-serif text-3xl font-bold text-white">Artikel & Kajian Iman</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${data.map(a => `
+              <article class="glass rounded-2xl p-6 border border-white/10 hover:border-gold-500/40 transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between text-xs text-gold-400 mb-2">
+                    <span class="font-bold uppercase">${a.Kategori}</span>
+                    <span class="text-slate-400">${a.Tanggal}</span>
+                  </div>
+                  <h3 class="font-serif text-xl font-bold text-white mb-3">${a.Judul}</h3>
+                  <p class="text-slate-300 text-sm leading-relaxed mb-4">${a.Ringkasan}</p>
+                </div>
+                <div class="text-xs text-slate-400 pt-3 border-t border-white/10">Oleh: ${a.Penulis}</div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 4: RENUNGAN HARIAN ---
+    async function renderRenungan(el) {
+      const data = await fetchSheetData('renungan', [
+        { Tanggal: 'Hari Ini', BacaanInjil: 'Yohanes 10:11-16', Judul: 'Mendengarkan Suara Gembala yang Baik', IsiRenungan: 'Di tengah kebisingan dunia modern, banyak suara menawarkan jalan pintas. Namun hanya Gembala yang Baik yang mengenal nama kita satu per satu dan menyerahkan nyawa-Nya bagi domba-domba-Nya.', DoaPenutup: 'Tuhan Yesus, tuntunlah langkah kami agar selalu setia berada dalam satu kandang Gereja-Mu. Amin.' }
+      ]);
+      const r = data[0];
+      el.innerHTML = `
+        <div class="fade-in max-w-3xl mx-auto glass rounded-3xl p-8 border border-gold-500/30 space-y-6">
+          <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold">${r.Tanggal} • ${r.BacaanInjil}</span>
+          <h2 class="font-serif text-3xl font-bold text-white">${r.Judul}</h2>
+          <p class="text-slate-200 leading-relaxed whitespace-pre-line">${r.IsiRenungan}</p>
+          <div class="p-5 rounded-2xl bg-royal-900/80 border-l-4 border-gold-500 italic text-slate-300 text-sm">
+            <strong class="text-gold-400 not-italic block mb-1">Doa Penutup:</strong>
+            ${r.DoaPenutup}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 5: KATEKISMUS ---
+    async function renderKatekismus(el) {
+      const data = await fetchSheetData('katekismus', [
+        { NomorKGK: 'KGK 811', Bagian: 'Gereja yang Satu, Kudus, Katolik, dan Apostolik', Judul: 'Keempat Ciri Gereja Kristus', Isi: 'Inilah satu-satunya Gereja Kristus yang kita akui dalam Syahadat sebagai Gereja yang satu, kudus, katolik, dan apostolik.' },
+        { NomorKGK: 'KGK 882', Bagian: 'Kolegium Para Uskup dan Kepalanya, Paus', Judul: 'Uskup Roma sebagai Wakil Kristus', Isi: 'Paus, Uskup Roma dan pengganti Petrus, adalah asas dan dasar kesatuan yang tetap dan kelihatan, baik bagi para uskup maupun bagi segenap umat beriman.' }
+      ]);
+      el.innerHTML = `
+        <div class="fade-in max-w-4xl mx-auto space-y-6">
+          <h2 class="font-serif text-3xl font-bold text-white">Katekismus Gereja Katolik (KGK)</h2>
+          <div class="space-y-4">
+            ${data.map(k => `
+              <div class="glass rounded-2xl p-6 border border-white/10">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="px-3 py-1 rounded-lg bg-gold-500 text-royal-900 font-bold text-xs">${k.NomorKGK}</span>
+                  <span class="text-xs text-gold-400 font-semibold">${k.Bagian}</span>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-white mb-2">${k.Judul}</h3>
+                <p class="text-slate-300 text-sm leading-relaxed">${k.Isi}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 6: DOA ROSARIO INTERAKTIF ---
+    let beadCount = 0;
+    function renderRosario(el) {
+      const days = ['Minggu (Mulia)', 'Senin (Gembira)', 'Selasa (Sedih)', 'Rabu (Mulia)', 'Kamis (Terang)', 'Jumat (Sedih)', 'Sabtu (Gembira)'];
+      const todayMystery = days[new Date().getDay()];
+      el.innerHTML = `
+        <div class="fade-in max-w-3xl mx-auto glass rounded-3xl p-8 border border-gold-500/30 text-center space-y-6">
+          <span class="px-4 py-1.5 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold uppercase">Peristiwa Hari Ini: ${todayMystery}</span>
+          <h2 class="font-serif text-3xl font-bold text-white">Doa Rosario Suci</h2>
+          <p class="text-slate-300 text-sm">Gunakan penghitung butir digital di bawah ini untuk membantu konsentrasi selama mendaraskan Salam Maria.</p>
+          
+          <div class="py-6">
+            <div class="w-36 h-36 mx-auto rounded-full border-4 border-gold-500 flex flex-col items-center justify-center bg-royal-900 shadow-xl">
+              <span class="text-4xl font-serif font-bold text-gold-400" id="bead-counter">${beadCount}</span>
+              <span class="text-xs text-slate-400">/ 10 Salam Maria</span>
+            </div>
+          </div>
+
+          <div class="flex justify-center gap-4">
+            <button onclick="incrementBead()" class="px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-900 font-bold transition">+ 1 Salam Maria</button>
+            <button onclick="resetBead()" class="px-5 py-3 rounded-xl glass-light hover:bg-white/10 text-slate-300 font-semibold">Reset</button>
+          </div>
+        </div>
+      `;
+    }
+    function incrementBead() { beadCount = beadCount >= 10 ? 1 : beadCount + 1; document.getElementById('bead-counter').textContent = beadCount; }
+    function resetBead() { beadCount = 0; document.getElementById('bead-counter').textContent = beadCount; }
+
+    // --- HALAMAN 7: KALENDER LITURGI ---
+    async function renderLiturgi(el) {
+      const data = await fetchSheetData('kalenderliturgi', [
+        { Tanggal: 'Hari Ini', WarnaLiturgi: 'Ungu (Masa Adven)', Peringatan: 'Pekan I Adven', Bacaan1: 'Yesaya 2:1-5', Mazmur: 'Mazmur 122:1-9', Injil: 'Matius 8:5-11' }
+      ]);
+      const l = data[0];
+      el.innerHTML = `
+        <div class="fade-in max-w-3xl mx-auto glass rounded-3xl p-8 border border-white/10 space-y-6">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-3xl font-bold text-white">Kalender Liturgi</h2>
+            <span class="px-4 py-1.5 rounded-full bg-purple-600/30 border border-purple-400/50 text-purple-200 text-xs font-bold">${l.WarnaLiturgi}</span>
+          </div>
+          <h3 class="text-xl font-bold text-gold-400">${l.Peringatan}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-4 rounded-xl bg-royal-900/70 border border-white/10">
+              <span class="text-xs text-slate-400 block">Bacaan I</span>
+              <strong class="text-white">${l.Bacaan1}</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-royal-900/70 border border-white/10">
+              <span class="text-xs text-slate-400 block">Mazmur Tanggapan</span>
+              <strong class="text-white">${l.Mazmur}</strong>
+            </div>
+            <div class="p-4 rounded-xl bg-royal-900/70 border border-white/10">
+              <span class="text-xs text-slate-400 block">Bacaan Injil</span>
+              <strong class="text-gold-400">${l.Injil}</strong>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 8: DIAGNOSA BIDAT & SEDEVACANTISME ---
+    function renderDiagnosa(el) {
+      const questions = [
+        { q: "Apakah Anda mengakui otoritas dan keabsahan Paus saat ini sebagai penerus sah Santo Petrus?", heresy: "Sedevacantisme (Menolak keabsahan Takhta Petrus pasca-Konsili Vatikan II)" },
+        { q: "Apakah Anda mengakui keabsahan seluruh 21 Konsili Ekumenis termasuk Konsili Vatikan II?", heresy: "Tradisionalisme Skismatik / Penolakan Magisterium Hidup" },
+        { q: "Apakah Anda meyakini bahwa keselamatan diperoleh melalui Iman yang bekerja oleh Kasih dan Sakramen (bukan Sola Fide)?", heresy: "Protestantisme / Sola Fide (Ditolak Konsili Trente)" },
+        { q: "Apakah Anda meyakini Ekaristi adalah sungguh-sungguh Tubuh, Darah, Jiwa, dan Keilahian Kristus (Transubstansiasi)?", heresy: "Simbolisme / Berengarianisme" },
+        { q: "Apakah Anda mengakui Yesus Kristus memiliki dua kodrat penuh (Ilahi dan Insani) dalam satu Pribadi?", heresy: "Monofisitisme / Arianisme / Nestorianisme" }
+      ];
+      el.innerHTML = `
+        <div class="fade-in max-w-3xl mx-auto glass rounded-3xl p-8 border border-gold-500/30 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-gold-400">Alat Uji Ortodoksi Iman</span>
+            <h2 class="font-serif text-3xl font-bold text-white mt-1">Diagnosa Bidat & Sedevacantisme</h2>
+            <p class="text-slate-400 text-sm mt-2">Jawab pernyataan di bawah ini untuk menguji keselarasan pemahaman iman Anda dengan Magisterium Gereja Katolik.</p>
+          </div>
+          <form id="diagnosa-form" class="space-y-4">
+            ${questions.map((item, idx) => `
+              <div class="p-4 rounded-2xl bg-royal-900/70 border border-white/10">
+                <p class="text-sm font-medium text-white mb-3">${idx + 1}. ${item.q}</p>
+                <div class="flex gap-4 text-xs">
+                  <label class="flex items-center gap-2 cursor-pointer text-emerald-400">
+                    <input type="radio" name="q${idx}" value="ya" checked class="accent-gold-500"> Ya, Saya Mengimani
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-rose-400">
+                    <input type="radio" name="q${idx}" value="tidak" data-heresy="${item.heresy}" class="accent-rose-500"> Tidak / Ragu
+                  </label>
+                </div>
+              </div>
+            `).join('')}
+            <button type="button" onclick="evaluateDiagnosa()" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-royal-900 font-bold transition">
+              Analisis Hasil Pemahaman Iman
+            </button>
+          </form>
+          <div id="diagnosa-result" class="hidden p-5 rounded-2xl border"></div>
+        </div>
+      `;
+    }
+    function evaluateDiagnosa() {
+      const flagged = [];
+      document.querySelectorAll('#diagnosa-form input[value="tidak"]:checked').forEach(el => flagged.push(el.dataset.heresy));
+      const resBox = document.getElementById('diagnosa-result');
+      resBox.classList.remove('hidden');
+      if (flagged.length === 0) {
+        resBox.className = "p-5 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-sm";
+        resBox.innerHTML = `<strong class="block text-base text-emerald-400 mb-1">✓ Sentire Cum Ecclesia (Selaras dengan Gereja)</strong> Pemahaman Anda selaras dengan pengajaran resmi Magisterium Gereja Katolik yang Satu, Kudus, Katolik, dan Apostolik.`;
+      } else {
+        resBox.className = "p-5 rounded-2xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-sm";
+        resBox.innerHTML = `<strong class="block text-base text-rose-400 mb-2">⚠ Terdeteksi Kecenderungan Penyimpangan Doktrinal:</strong><ul class="list-disc pl-5 space-y-1">${flagged.map(f => `<li>${f}</li>`).join('')}</ul><p class="mt-3 text-xs text-slate-300">Silakan pelajari menu <strong>Katekismus</strong> dan <strong>Dokumen Gereja</strong> untuk memperdalam ajaran resmi Gereja.</p>`;
+      }
+    }
+
+    // --- HALAMAN 9: DOKUMEN GEREJA ---
+    async function renderDokumen(el) {
+      const data = await fetchSheetData('dokumengereja', [
+        { Tahun: '1964', Jenis: 'Konstitusi Dogmatis', Judul: 'Lumen Gentium (Terang Bangsa-Bangsa)', Paus: 'Paus Paulus VI', Ringkasan: 'Dokumen Konsili Vatikan II tentang hakikat Gereja sebagai Tubuh Mistik Kristus dan hierarki Gereja.', LinkPDF: '#' },
+        { Tahun: '1965', Jenis: 'Konstitusi Dogmatis', Judul: 'Dei Verbum (Sabda Allah)', Paus: 'Paus Paulus VI', Ringkasan: 'Menjelaskan hubungan tak terpisahkan antara Kitab Suci, Tradisi Suci, dan Magisterium.', LinkPDF: '#' }
+      ]);
+      el.innerHTML = `
+        <div class="fade-in max-w-4xl mx-auto space-y-6">
+          <h2 class="font-serif text-3xl font-bold text-white">Dokumen Resmi Gereja</h2>
+          <div class="space-y-4">
+            ${data.map(d => `
+              <div class="glass rounded-2xl p-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="text-xs text-gold-400 font-bold">${d.Jenis} • ${d.Tahun} (${d.Paus})</span>
+                  <h3 class="font-serif text-xl font-bold text-white mt-1">${d.Judul}</h3>
+                  <p class="text-slate-300 text-sm mt-2">${d.Ringkasan}</p>
+                </div>
+                <a href="${d.LinkPDF}" target="_blank" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold-500/20 hover:bg-gold-500 text-gold-400 hover:text-royal-900 font-bold text-xs transition text-center">
+                  Buka Dokumen
+                </a>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // --- HALAMAN 10: KUMPULAN VIDEO (IMPOR DARI YOUTUBE VIA SHEETS) ---
+    async function renderVideo(el) {
+      const data = await fetchSheetData('video', [
+        { Kategori: 'Katekese', Judul: 'Mengenal Iman Katolik — Satu Gembala Satu Kandang', YouTubeID: 'jfKfPfyJRdk', Deskripsi: 'Video pengajaran iman yang diimpor otomatis dari link YouTube melalui Google Sheets.' }
+      ]);
+      el.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div>
+            <h2 class="font-serif text-3xl font-bold text-white">Kumpulan Video Katekese</h2>
+            <p class="text-slate-400 text-sm">Otomatis terimpor dari tautan YouTube yang dimasukkan ke Google Spreadsheet.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${data.map(v => `
+              <div class="glass rounded-2xl overflow-hidden border border-white/10">
+                <div class="aspect-video bg-black">
+                  <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.YouTubeID}" title="${v.Judul}" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="p-5">
+                  <span class="text-xs text-gold-400 font-bold uppercase">${v.Kategori}</span>
+                  <h3 class="font-serif text-lg font-bold text-white mt-1">${v.Judul}</h3>
+                  <p class="text-slate-400 text-sm mt-2">${v.Deskripsi}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Inisialisasi Halaman Awal
+    navigate('beranda');
+  </script>
+</body>
+</html>
